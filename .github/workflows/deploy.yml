@@ -1,0 +1,68 @@
+name: Build static portfolio and blog
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**'
+      - 'assets/**'
+      - 'scripts/**'
+      - '.github/workflows/deploy.yml'
+      - 'CNAME'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4 markdown2 mistune
+      - name: Strip front matter for Markdown conversion
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          for p in Path('content').rglob('*.md'):
+              text = p.read_text(encoding='utf-8')
+              if text.startswith('---\n') and '\n---\n' in text[4:]:
+                  text = text[4:].split('\n---\n', 1)[1]
+              out = Path('.staged') / p.relative_to('content')
+              out.parent.mkdir(parents=True, exist_ok=True)
+              out.write_text(text, encoding='utf-8')
+          PYCODE
+      - name: Convert every Markdown file with jaywcjlove CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .converted
+          while IFS= read -r -d '' file; do
+            target=".converted/${file#.staged/}"
+            target="${target%.md}.html"
+            mkdir -p "$(dirname "$target")"
+            # Uses the official CLI from jaywcjlove/markdown-to-html-cli.
+            npx --yes markdown-to-html-cli --source "$file" --output "$target" --no-corners
+          done < <(find .staged -type f -name '*.md' -print0)
+      - name: Generate site, blog, tags, categories, AMP, RSS and sitemap
+        run: python scripts/build.py
+        env:
+          SITE_URL: https://mohdluqman.com
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
