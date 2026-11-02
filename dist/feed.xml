@@ -1,1 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel><title>Mohammad Luqman — Blog</title><link>https://mohdluqman.com/blog/</link><description>Research writing and notes</description><item><title>Why security matters at the edge of connected systems</title><link>https://mohdluqman.com/blog/securing-connected-systems/</link><guid>https://mohdluqman.com/blog/securing-connected-systems/</guid><pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate><description>A brief introduction to the security challenges that emerge as IoT devices, networks and edge computing converge.</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Bits, Bytes &amp; Opinions - Mohammad Luqman</title><link>https://mohdluqman.com/blog/</link><atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://mohdluqman.com/feed.xml" rel="self" type="application/rss+xml"/><description>Notes on computing, research and teaching</description><language>en</language><item><title>Why security matters at the edge of connected systems</title><link>https://mohdluqman.com/blog/securing-connected-systems/</link><guid isPermaLink="true">https://mohdluqman.com/blog/securing-connected-systems/</guid><pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate><description>A look at the security questions worth asking when IoT devices process data close to where it is collected.</description><content:encoded><![CDATA[<h1>Why security matters at the edge of connected systems</h1>
+<p>An IoT device rarely works alone. It sends readings to a gateway, exchanges information with nearby devices or passes data to a cloud service. Every step introduces a question about trust.</p>
+<p>Edge computing makes this more interesting. When data is processed near the device, systems can respond faster and send less information over the network. But security decisions also move closer to hardware with limited memory, power and processing capacity.</p>
+<h2>Three questions I start with</h2>
+<ol>
+<li><strong>Who is allowed to connect?</strong> Devices and services need a way to recognize one another. Authentication must suit the environment in which they actually run.</li>
+<li><strong>What happens to data along the way?</strong> Encryption helps protect information in transit but we also need to know whether it has been changed and where it is going.</li>
+<li><strong>Can the device afford the protection?</strong> A solution that works on a server may be too costly for a small sensor. Energy use, memory and delay are part of the design problem.</li>
+</ol>
+<h2>Why I keep returning to this topic</h2>
+<p>My research has explored secure wireless communication, IoT authentication and approaches that use machine learning to improve network security. One lesson keeps showing up: the right protection depends on the system, not just the algorithm.</p>
+<p>This is a short introduction, not a new research result. I'll use future posts to look more closely at particular methods and published work.</p>
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://doi.org/10.1007/s11235-024-01225-3">Secure data transmission in wireless networking (2024)</a></li>
+<li><a href="https://doi.org/10.1002/cpe.7742">Authentication of fog-assisted IoT networks (2023)</a></li>
+</ul>
+]]></content:encoded><category>Cybersecurity</category><category>IoT</category><category>Edge Computing</category><category>Network Security</category></item></channel></rss>

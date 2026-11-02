@@ -2,9 +2,9 @@
 
 ## Granted design patents
 
-- Artificial Intelligence based device for monitoring Social Responsibility — Indian Patent Office.
-- Device for Detecting Diseased Leaves in Plants Using Image Processing — Indian Patent Office.
-- Blockchain Ledger Security Device — United Kingdom Patent Office.
+- Artificial Intelligence based device for monitoring Social Responsibility - Indian Patent Office.
+- Device for Detecting Diseased Leaves in Plants Using Image Processing - Indian Patent Office.
+- Blockchain Ledger Security Device - United Kingdom Patent Office.
 
 ## Academic service
 

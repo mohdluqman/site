@@ -1,12 +1,12 @@
 # Research
 
-My work connects cybersecurity, intelligent systems, and secure communication across resource-constrained environments.
+I study how connected systems can communicate securely, even when devices have limited resources. This brings together network security, cryptography and intelligent computing.
 
 ## Research directions
 
-- **Cybersecurity and secure networking:** authentication, encryption, wireless networks, and sensor systems.
-- **IoT and edge computing:** securing data flows across interconnected edge, fog, and cloud architectures.
-- **Trustworthy artificial intelligence:** using machine learning in connected systems while considering security and efficiency.
+- **Cybersecurity and secure networking:** authentication, encryption, wireless networks and sensor systems.
+- **IoT and edge computing:** securing data flows across interconnected edge, fog and cloud architectures.
+- **Trustworthy artificial intelligence:** how machine learning can help connected systems without overlooking security or resource limits.
 - **Privacy-preserving computing:** approaches to safeguarding information in distributed computing.
 
 ## Doctoral research
