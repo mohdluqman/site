@@ -1,0 +1,7 @@
+{
+  "data_as_of": "2026-11-08",
+  "target_h_index": 10,
+  "table_targets": [6, 15],
+  "openrouter_model": "openai/gpt-4.1-mini",
+  "site_url": "https://mohdluqman.com"
+}

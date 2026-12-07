@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="Research metrics and next actions."><meta name="color-scheme" content="light"><title>My Research | Mohammad Luqman</title><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="./research.css"><script defer src="./research.js"></script></head>
+<body><header class="site-head"><div class="wrap"><a class="identity" href="/"><img src="/assets/name-mark.svg" width="226" height="44" alt="Mohammad Luqman"><span>Postdoctoral researcher at KFUPM</span></a><nav aria-label="Primary navigation"><a href="/">Home</a> <a href="/#about">About</a> <a href="/#research">Research</a> <a href="/#publications">Publications</a> <a href="/#skills">Skills</a> <a href="/blog/">Blog</a> <a href="/#teaching">Teaching</a> <a href="/#contact">Contact</a></nav></div></header>
+<main class="wrap researcher" id="main">
+  <div class="page-heading"><h1>My Research</h1><p class="updated">Last updated {{UPDATED}} · Source: {{SOURCE}}</p></div>
+  <div class="kpis" aria-label="Key metrics" id="kpis"></div>
+  <div class="screen-layout">
+    <aside class="tabs" aria-label="Dashboard sections">
+      <button type="button" data-section="priorities">Priorities</button>
+      <button type="button" data-section="recommendations">Recommendations</button>
+      <button type="button" data-section="targets">H-index targets</button>
+      <button type="button" data-section="papers">Publications</button>
+      <button type="button" data-section="metrics">Metrics</button>
+      <button type="button" data-section="strategies">Strategies</button>
+    </aside>
+    <div class="screen" id="screen" tabindex="-1"></div>
+  </div>
+  <noscript><p class="small">This page needs JavaScript.</p></noscript>
+</main>
+<footer class="wrap footer"><span>© 2026 Mohammad Luqman</span><span class="social"><a href="https://www.linkedin.com/in/mohdluqman/" rel="me noopener noreferrer">LinkedIn</a><a href="https://orcid.org/0000-0002-3564-8275" rel="me noopener noreferrer">ORCID</a><a href="https://scholar.google.com/citations?user=Y4ZxxVcAAAAJ" rel="me noopener noreferrer">Scholar</a><a href="/feed.xml">RSS</a></span></footer>
+<template id="strategies-content">{{STRATEGIES}}</template>
+<script type="application/json" id="research-dataset">{{DATA}}</script>
+</body></html>

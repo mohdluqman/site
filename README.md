@@ -21,7 +21,7 @@ tags: IoT, Networks
 Your Markdown here.
 ```
 
-On the next GitHub Actions run this is automatically available at `/blog/my-new-article/`, with AMP companion at `/amp/my-new-article/`, under `/blog/`, `/blog/category/cybersecurity/` and matching tag pages. Sitemap and RSS are regenerated and the newest three articles appear on the homepage. Avoid changing existing slugs after publication.
+After you push to `master`, the deploy workflow makes it available at `/blog/my-new-article/`, with AMP companion at `/amp/my-new-article/`, under `/blog/`, `/blog/category/cybersecurity/` and matching tag pages. Sitemap and RSS are regenerated and the newest three articles appear on the homepage. Avoid changing existing slugs after publication.
 
 ## Add a standalone navigation page
 
@@ -30,22 +30,27 @@ Add `content/talks.md` or any non-`blog-` Markdown file with an optional `title`
 ## Build locally
 
 ```bash
-python -m pip install beautifulsoup4 markdown2 mistune
+python -m pip install beautifulsoup4==4.15.0 mistune==3.4.0
 python scripts/build.py
 python -m http.server 8000 --directory dist
 ```
 
-Open http://localhost:8000. The Python fallback uses markdown2; the deployed workflow uses `jaywcjlove/markdown-to-html-cli` to render all Markdown into HTML and then `scripts/build.py` assembles the site. Outputs are in `dist/`. The GitHub Actions workflow also mirrors the generated site to the repository root for compatibility with branch-based GitHub Pages publishing.
+Open http://localhost:8000. Outputs are in `dist/`. These pinned packages are the same ones the deploy workflow uses, and they reproduce the published pages exactly. Do not install `markdown2`: `scripts/build.py` prefers it when present, and it would change page bodies.
 
 ## Deploy
 
-1. Copy **the files inside the project folder** to the root of your GitHub repository, not the enclosing folder. Ensure the repository root contains `index.html`, `blog/`, `.github/` and `content/`.
-2. Configure **Settings → Pages → Build and deployment → GitHub Actions** (recommended). The repository-root static files also support **Deploy from a branch → main → / (root)**.
-3. Configure your custom domain, `mohdluqman.com` and DNS with GitHub Pages. The `CNAME` file is already included from your original repository.
-4. Push to `main` or manually run the workflow. The workflow publishes `dist/` through Actions and commits built files to root to support existing branch-based Pages configuration. The repo requires Actions write access for the mirror step.
-5. Adjust the `SITE_URL` variable in `.github/workflows/deploy.yml` if you change the domain; this controls canonical URLs, sitemap, RSS and AMP links. This implementation assumes the website is served from the domain root, not a `/repository-name/` subpath.
+GitHub Pages uses **Settings → Pages → Source: GitHub Actions**. Switch it once if it still says "Deploy from a branch".
 
-For repeatable and secure deployment, pin GitHub Actions and the CLI dependency to audited versions/commit SHAs before public production use. The sample workflow currently uses standard action major-version tags and `npx` latest.
+- **Main site:** pushing to `master` runs **Build and deploy main site** (`.github/workflows/deploy.yml`) automatically. It:
+  1. builds with `scripts/build.py`;
+  2. commits the generated pages to the repository root and `dist/`;
+  3. deploys the whole site, including the committed `/my-research/` page.
+
+  Pushes that only change the research dashboard (`research-dashboard/**`, `my-research/**`) do not trigger it. Run `git pull` after a deploy, because the workflow may have committed generated files.
+- **Research dashboard:** built on your computer only. Publish it from **Actions → Publish research dashboard → Run workflow**. See [`research-dashboard/README.md`](research-dashboard/README.md).
+- **Domain:** `mohdluqman.com` is set as the custom domain in Pages settings, and `CNAME` is kept for reference. The site is served from the domain root.
+
+For repeatable and secure deployment, pin GitHub Actions to audited commit SHAs before relying on them long-term.
 
 ## Metadata, search and AMP
 
@@ -55,13 +60,17 @@ This build generates canonical URLs, meta descriptions, Open Graph / Twitter pre
 
 Only selected public professional background and external academic links appear in the site. There are no private emails, phone numbers, home addresses, date of birth, references or résumé attachments.
 
+## Hidden research dashboard (`/my-research/`)
+
+`/my-research/` is a separate, unlisted page with Scopus-based metrics, h-index targets, dated recommendations and strategies. It is not in the navigation or sitemap. It has its own builder, which runs only on your computer, and the raw Scopus export is git-ignored. To build it, check it locally and publish it, see [`research-dashboard/README.md`](research-dashboard/README.md).
+
 ## Troubleshooting: homepage shows README
 
-The homepage is **`index.html` at repository root**, not `README.md`. GitHub renders README when browsing a repository but Pages needs `index.html` in the configured publishing directory. This fixed package includes root `index.html`, plus `dist/index.html`. Do not upload the enclosing ZIP folder as an extra directory level. If your Pages source is a branch, use `main` and `/ (root)`. If source is Actions, run the included deployment workflow. Check that the build and deploy jobs succeed.
+The homepage is **`index.html`** in the deployed site, not `README.md`. If the live site ever shows the README, check that **Settings → Pages → Source** is **GitHub Actions** and that the latest **Build and deploy main site** run succeeded.
 
 ## Updating the RSS feed and publishing to Medium
 
-`feed.xml` is generated by `scripts/build.py` each time the site builds. Add or edit a `content/blog-*.md` file, commit it and push to `main`. The workflow converts Markdown with the jaywcjlove CLI, then rebuilds the blog, categories, tags, sitemap and RSS feed. The feed includes the newest articles first, with titles, permanent URLs, publishing dates, descriptions, tags and article HTML. Do not edit `feed.xml` manually; your changes will be overwritten on the next build.
+`feed.xml` is generated by `scripts/build.py` each time the site builds. Add or edit a `content/blog-*.md` file, commit it and push to `master`. The workflow rebuilds the blog, categories, tags, sitemap and RSS feed. The feed includes the newest articles first, with titles, permanent URLs, publishing dates, descriptions, tags and article HTML. Do not edit `feed.xml` manually; your changes will be overwritten on the next build.
 
 Your feed URL is `https://mohdluqman.com/feed.xml`. It is for RSS readers and syndication tools, not an automatic Medium publishing integration. Medium does not offer new API integration tokens for automated publishing.
 

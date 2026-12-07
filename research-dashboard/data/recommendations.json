@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-11-10T10:17:26+03:00",
+  "generator": "Claude Opus 5.5",
+  "data_as_of": "2026-11-08",
+  "items": [
+    {
+      "id": "rec-profile-completeness",
+      "title": "Check whether your Scopus profile is missing papers",
+      "why": "The export has 15 records and none on multicore scheduling (DACRA, TAMDLB, FR-EAHTS) or SecReqBench. A missing indexed paper with 6 or more citations would raise your h-index to 6 by itself.",
+      "steps": [
+        "Search Scopus by exact title for each of those papers.",
+        "If one is indexed under a different author profile, request a profile merge or correction from your Scopus author page.",
+        "If they are not indexed in Scopus, list them on ORCID and Google Scholar instead."
+      ],
+      "paper_ids": [],
+      "effort": "Low",
+      "when": "Now"
+    },
+    {
+      "id": "rec-h6-boundary",
+      "title": "Verify the citations on your three 5-citation papers",
+      "why": "One more counted citation on any of these gives h=6. Scopus sometimes fails to link a citing paper it has indexed.",
+      "steps": [
+        "Compare each paper's 'Cited by' list in Scopus with Google Scholar.",
+        "For citing papers that Scopus indexes but does not count, submit a Scopus citation correction."
+      ],
+      "paper_ids": ["2-s2.0-85159125883", "2-s2.0-85070401025", "2-s2.0-85080912817"],
+      "effort": "Low",
+      "when": "Now"
+    },
+    {
+      "id": "rec-fog-doi",
+      "title": "Add the missing DOI to the 2019 fog computing paper",
+      "why": "It is one of the three papers at the h=6 boundary and is the only record without a DOI, which can stop citations from matching it. It appeared at INDIACom 2019 (IEEE); your INDIACom 2022 paper has an IEEE DOI.",
+      "steps": [
+        "Find the paper on IEEE Xplore and copy its DOI.",
+        "Submit a Scopus document correction with the DOI, then recheck its citation count after the next export."
+      ],
+      "paper_ids": ["2-s2.0-85080912817"],
+      "effort": "Low",
+      "when": "Now"
+    },
+    {
+      "id": "rec-review-pq-iot",
+      "title": "Write a review on post-quantum and lightweight security for IoT",
+      "why": "Your two review-style papers are among your most cited: 'Blockchain in the Quantum World' (10) and 'Security in Wireless Sensor Network: A Current Look' (9). A systematic review joining both topics builds directly on that record.",
+      "steps": [
+        "Scope a systematic review of post-quantum and lightweight cryptography for WSN and IoT devices, covering 2022 onward.",
+        "Target a Scopus-indexed journal with an open-access or self-archiving option."
+      ],
+      "paper_ids": ["2-s2.0-85124017174", "2-s2.0-85130035321"],
+      "effort": "High",
+      "when": "6-12 months"
+    },
+    {
+      "id": "rec-release-code",
+      "title": "Publish the code for your most-cited paper",
+      "why": "The secure data transmission model (13 citations, Telecommunication Systems 2024) is already open access. Working code makes it easier for others to reuse and compare against.",
+      "steps": [
+        "Clean and document the implementation with a small sample dataset and a licence.",
+        "Archive a release on Zenodo for a DOI and link it from ORCID, the paper's publisher page (if allowed) and this site."
+      ],
+      "paper_ids": ["2-s2.0-85207712187"],
+      "effort": "Medium",
+      "when": "Next 90 days"
+    },
+    {
+      "id": "rec-2026-visibility",
+      "title": "Make your 2026 papers easy to find",
+      "why": "Five 2026 papers have 0-3 citations so far. Two of them, CoEDMTVideo and MA-AXGB, are not open access.",
+      "steps": [
+        "Check each publisher's self-archiving policy for CoEDMTVideo and MA-AXGB and deposit the accepted manuscript where allowed.",
+        "Make sure all five are on ORCID and Google Scholar, and write a short blog post on one of them."
+      ],
+      "paper_ids": ["2-s2.0-105029057299", "2-s2.0-105026921779", "2-s2.0-105035166266", "2-s2.0-105041058219", "2-s2.0-105046172328"],
+      "effort": "Low",
+      "when": "Next 90 days"
+    }
+  ]
+}

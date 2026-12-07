@@ -1,0 +1,10 @@
+# Research dashboard: raw Scopus exports stay on this computer only.
+# They contain abstracts, full reference lists, affiliations and
+# correspondence addresses. Only the built page in my-research/ is published.
+research-dashboard/input/*
+!research-dashboard/input/README.md
+scopus*.csv
+
+# Python caches created by local builds and tests
+__pycache__/
+*.py[cod]

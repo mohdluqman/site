@@ -1,0 +1,47 @@
+name: Publish research dashboard
+# Runs only when started by hand: Actions -> Publish research dashboard -> Run workflow.
+# The /my-research/ page is built on the owner's computer (the raw Scopus export
+# is git-ignored) and committed. This workflow reads no research data. It builds
+# the main site, re-runs the publish guards on the committed page, and deploys
+# the whole site. It commits nothing.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned packages
+        run: python -m pip install beautifulsoup4==4.15.0 mistune==3.4.0
+      - name: Build main site
+        run: python scripts/build.py
+        env:
+          SITE_URL: https://mohdluqman.com
+      - name: Check the committed dashboard page and publish guards
+        run: python -m unittest discover -s research-dashboard/tests -v
+      - name: Assemble site
+        run: bash .github/scripts/assemble-site.sh
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

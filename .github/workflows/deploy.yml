@@ -1,7 +1,16 @@
-name: Build static portfolio and blog
+name: Build and deploy main site
+# Runs on every push to master, except pushes that change only the research
+# dashboard. Builds the main site with scripts/build.py, commits the generated
+# pages back to master (repository root and dist/), then deploys the whole site,
+# including the committed /my-research/ page, through GitHub Pages (Actions).
+# Requires Settings -> Pages -> Source: GitHub Actions.
 on:
   push:
-    branches: [main]
+    branches: [master]
+    paths-ignore:
+      - 'research-dashboard/**'
+      - 'my-research/**'
+      - '.github/workflows/research-dashboard.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -9,66 +18,48 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install beautifulsoup4 markdown2 mistune
-      - name: Strip front matter for Markdown conversion
-        run: |
-          python - <<'PYCODE'
-          from pathlib import Path
-          for p in Path('content').rglob('*.md'):
-              text = p.read_text(encoding='utf-8')
-              if text.startswith('---\n') and '\n---\n' in text[4:]:
-                  text = text[4:].split('\n---\n', 1)[1]
-              out = Path('.staged') / p.relative_to('content')
-              out.parent.mkdir(parents=True, exist_ok=True)
-              out.write_text(text, encoding='utf-8')
-          PYCODE
-      - name: Convert every Markdown file with jaywcjlove CLI
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p .converted
-          while IFS= read -r -d '' file; do
-            target=".converted/${file#.staged/}"
-            target="${target%.md}.html"
-            mkdir -p "$(dirname "$target")"
-            # Uses the official CLI from jaywcjlove/markdown-to-html-cli.
-            npx --yes markdown-to-html-cli --source "$file" --output "$target" --no-corners
-          done < <(find .staged -type f -name '*.md' -print0)
-      - name: Generate site, blog, tags, categories, AMP, RSS and sitemap
+      - name: Install pinned packages
+        run: python -m pip install beautifulsoup4==4.15.0 mistune==3.4.0
+      - name: Build main site
         run: python scripts/build.py
         env:
           SITE_URL: https://mohdluqman.com
-      - name: Mirror generated website at repository root (branch publishing compatibility)
-        if: github.ref == 'refs/heads/main'
+      - name: Check the site and the hidden page (research data is not read here)
+        run: python -m unittest discover -s research-dashboard/tests -v
+      - name: Commit generated pages to master
         shell: bash
         run: |
           set -euo pipefail
-          # Ensure github.io and custom-domain branch publishing have /index.html.
+          # Mirror the build at the root too, so branch publishing still works as a fallback.
           cp -a dist/. ./
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html .nojekyll CNAME assets/site.css assets/name-mark.svg assets/portrait.png \
-            blog amp sitemap.xml robots.txt feed.xml
-          # Standalone pages generated from all non-blog content Markdown.
-          find dist -maxdepth 1 -type f -name '*.html' -printf '%f\0' |
-            xargs -0 -r git add --
-          if ! git diff --cached --quiet; then
+          git add -A -- dist index.html .nojekyll CNAME assets blog amp sitemap.xml robots.txt feed.xml
+          find dist -maxdepth 1 -type f -name '*.html' -printf '%f\0' | xargs -0 -r git add --
+          if git diff --cached --quiet; then
+            echo "Generated pages already up to date."
+          else
+            # A push made with GITHUB_TOKEN does not start another workflow run.
             git commit -m 'Update generated static site [skip ci]'
-            git push
+            git pull --rebase origin master
+            git push origin HEAD:master
           fi
+      - name: Assemble site
+        run: bash .github/scripts/assemble-site.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
   deploy:
     environment:
       name: github-pages
