@@ -1,6 +1,6 @@
 {
   "source": "Scopus",
-  "data_as_of": "2026-11-08",
+  "data_as_of": "2026-12-07",
   "papers": [
     {
       "id": "2-s2.0-85207712187",
@@ -22,7 +22,7 @@
       "type": "Article",
       "open_access": "All Open Access; Gold Open Access; Green Open Access",
       "keywords": "Blockchain; Distributed ledger technology; Quantum attacks; Quantum computers; Security; Systematic literature review",
-      "citations": 10,
+      "citations": 11,
       "doi": "10.14569/ijacsa.2022.0130167",
       "eid": "2-s2.0-85124017174"
     },
@@ -104,11 +104,23 @@
       "year": 2026,
       "venue": "Discover Computing",
       "type": "Article",
-      "open_access": "All Open Access; Gold Open Access; Green Open Access",
+      "open_access": "All Open Access; Gold Open Access",
       "keywords": "Deep learning; Edge computing; Henon map; Histogram analysis; IoT; Logistic map",
-      "citations": 3,
+      "citations": 4,
       "doi": "10.1007/s10791-026-09942-w",
       "eid": "2-s2.0-105029057299"
+    },
+    {
+      "id": "2-s2.0-105026921779",
+      "title": "A Smart IoT-Based System for Early Prediction of Parkinson’s Disease Using Swarm-Assisted Convolutional Neural Networks",
+      "year": 2026,
+      "venue": "International Journal of Computational Intelligence Systems",
+      "type": "Article",
+      "open_access": "All Open Access; Gold Open Access",
+      "keywords": "Disease diagnosis and classification; Evolutionary network; Healthcare systems; Hybrid models; Predator–prey; Swarm-based CNN",
+      "citations": 3,
+      "doi": "10.1007/s44196-025-01102-0",
+      "eid": "2-s2.0-105026921779"
     },
     {
       "id": "2-s2.0-85135093071",
@@ -121,18 +133,6 @@
       "citations": 2,
       "doi": "10.1007/978-981-16-9967-2_54",
       "eid": "2-s2.0-85135093071"
-    },
-    {
-      "id": "2-s2.0-105026921779",
-      "title": "A Smart IoT-Based System for Early Prediction of Parkinson’s Disease Using Swarm-Assisted Convolutional Neural Networks",
-      "year": 2026,
-      "venue": "International Journal of Computational Intelligence Systems",
-      "type": "Article",
-      "open_access": "All Open Access; Gold Open Access; Green Open Access",
-      "keywords": "Disease diagnosis and classification; Evolutionary network; Healthcare systems; Hybrid models; Predator–prey; Swarm-based CNN",
-      "citations": 1,
-      "doi": "10.1007/s44196-025-01102-0",
-      "eid": "2-s2.0-105026921779"
     },
     {
       "id": "2-s2.0-105035166266",

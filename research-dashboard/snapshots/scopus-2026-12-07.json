@@ -1,0 +1,116 @@
+{
+  "data_as_of": "2026-12-07",
+  "metrics": {
+    "h_index": 5,
+    "g_index": 7,
+    "i10_index": 2,
+    "total_citations": 71,
+    "publication_count": 15,
+    "mean_citations": 4.73,
+    "uncited_count": 3,
+    "target_gaps": [
+      {
+        "target": 6,
+        "minimum_additional_citations": 1
+      },
+      {
+        "target": 7,
+        "minimum_additional_citations": 5
+      },
+      {
+        "target": 8,
+        "minimum_additional_citations": 12
+      },
+      {
+        "target": 9,
+        "minimum_additional_citations": 22
+      },
+      {
+        "target": 10,
+        "minimum_additional_citations": 36
+      },
+      {
+        "target": 11,
+        "minimum_additional_citations": 53
+      },
+      {
+        "target": 12,
+        "minimum_additional_citations": 74
+      },
+      {
+        "target": 13,
+        "minimum_additional_citations": 98
+      },
+      {
+        "target": 14,
+        "minimum_additional_citations": 125
+      },
+      {
+        "target": 15,
+        "minimum_additional_citations": 154
+      }
+    ]
+  },
+  "papers": [
+    {
+      "id": "2-s2.0-85207712187",
+      "citations": 13
+    },
+    {
+      "id": "2-s2.0-85124017174",
+      "citations": 11
+    },
+    {
+      "id": "2-s2.0-85130035321",
+      "citations": 9
+    },
+    {
+      "id": "2-s2.0-105007560029",
+      "citations": 7
+    },
+    {
+      "id": "2-s2.0-105004549137",
+      "citations": 6
+    },
+    {
+      "id": "2-s2.0-85159125883",
+      "citations": 5
+    },
+    {
+      "id": "2-s2.0-85080912817",
+      "citations": 5
+    },
+    {
+      "id": "2-s2.0-85070401025",
+      "citations": 5
+    },
+    {
+      "id": "2-s2.0-105029057299",
+      "citations": 4
+    },
+    {
+      "id": "2-s2.0-105026921779",
+      "citations": 3
+    },
+    {
+      "id": "2-s2.0-85135093071",
+      "citations": 2
+    },
+    {
+      "id": "2-s2.0-105035166266",
+      "citations": 1
+    },
+    {
+      "id": "2-s2.0-105041058219",
+      "citations": 0
+    },
+    {
+      "id": "2-s2.0-105046172328",
+      "citations": 0
+    },
+    {
+      "id": "2-s2.0-105003248371",
+      "citations": 0
+    }
+  ]
+}
