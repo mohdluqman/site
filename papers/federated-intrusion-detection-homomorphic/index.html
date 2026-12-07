@@ -1,0 +1,43 @@
+<!doctype html><html  lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1"><title>SECURE FEDERATED INTRUSION DETECTION USING HOMOMORPHIC ENCRYPTION: A COMPARATIVE STUDY WITH ENSEMBLE LEARNING | Mohammad Luqman</title><meta name="description" content="A federated intrusion detection system for IoT that encrypts model updates with CKKS homomorphic encryption at a cost of only 0.15 percentage points in accuracy"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://mohdluqman.com/papers/federated-intrusion-detection-homomorphic/"><meta property="og:type" content="website"><meta property="og:title" content="SECURE FEDERATED INTRUSION DETECTION USING HOMOMORPHIC ENCRYPTION: A COMPARATIVE STUDY WITH ENSEMBLE LEARNING"><meta property="og:description" content="A federated intrusion detection system for IoT that encrypts model updates with CKKS homomorphic encryption at a cost of only 0.15 percentage points in accuracy"><meta property="og:url" content="https://mohdluqman.com/papers/federated-intrusion-detection-homomorphic/"><meta property="og:site_name" content="Mohammad Luqman"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="Bits, Bytes & Opinions RSS" href="/feed.xml"><link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SECURE FEDERATED INTRUSION DETECTION USING HOMOMORPHIC ENCRYPTION: A COMPARATIVE STUDY WITH ENSEMBLE LEARNING", "url": "https://mohdluqman.com/papers/federated-intrusion-detection-homomorphic/", "description": "A federated intrusion detection system for IoT that encrypts model updates with CKKS homomorphic encryption at a cost of only 0.15 percentage points in accuracy"}</script></head><body><header class="site-head"><div class="wrap"><a class="identity" href="/"><img src="/assets/name-mark.svg" width="226" height="44" alt="Mohammad Luqman"><span>Postdoctoral researcher at KFUPM</span></a><nav aria-label="Primary navigation"><a href="/">Home</a> <a href="/#about">About</a> <a href="/#research">Research</a> <a href="/#publications">Publications</a> <a href="/#skills">Skills</a> <a href="/blog/">Blog</a> <a href="/#teaching">Teaching</a> <a href="/#contact">Contact</a></nav></div></header><main id="main" class="wrap"><article class="article paper"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "SECURE FEDERATED INTRUSION DETECTION USING HOMOMORPHIC ENCRYPTION: A COMPARATIVE STUDY WITH ENSEMBLE LEARNING", "name": "SECURE FEDERATED INTRUSION DETECTION USING HOMOMORPHIC ENCRYPTION: A COMPARATIVE STUDY WITH ENSEMBLE LEARNING", "description": "A federated intrusion detection system for IoT that encrypts model updates with CKKS homomorphic encryption at a cost of only 0.15 percentage points in accuracy.", "datePublished": "2026", "url": "https://mohdluqman.com/papers/federated-intrusion-detection-homomorphic/", "author": [{"@type": "Person", "name": "Sadaf"}, {"@type": "Person", "name": "Aasim Zafar"}, {"@type": "Person", "name": "Mohammad Luqman"}], "isPartOf": {"@type": "Periodical", "name": "International Journal of Computer Networks and Communications"}, "keywords": ["Federated learning", "Homomorphic encryption", "Internet of Things", "Machine learning"], "sameAs": "https://doi.org/10.5121/ijcnc.2026.18406", "publisher": {"@type": "Organization", "name": "AIRCC"}}</script><p><a href="/papers/">← All papers</a></p><p class="muted">Journal article · <i>International Journal of Computer Networks and Communications</i> · 2026</p><h1>SECURE FEDERATED INTRUSION DETECTION USING HOMOMORPHIC ENCRYPTION: A COMPARATIVE STUDY WITH ENSEMBLE LEARNING</h1><p class="authors">Sadaf, Aasim Zafar and <strong>Mohammad Luqman</strong></p><p class="dek">A federated intrusion detection system for IoT that encrypts model updates with CKKS homomorphic encryption at a cost of only 0.15 percentage points in accuracy.</p><p class="paper-links"><a href="https://doi.org/10.5121/ijcnc.2026.18406" rel="noopener">Read the paper (DOI)</a> · <a href="sadaf2026secure.bib" download>BibTeX</a> · <a href="sadaf2026secure.ris" download>RIS</a> · <span class="muted">Open access</span></p><div class="prose"><h2>The problem</h2>
+<p>The growth of the Internet of Things (IoT) has raised the demand for intrusion detection systems that spot suspicious activity while keeping data confidential. Traditional machine learning pools the data of many devices on a central server. This puts the data at risk of theft. Federated learning (FL) avoids pooling: each device trains locally and shares only model updates. Yet those updates can still be targeted by poisoning or inference attacks while they travel to the server and while they are aggregated.</p>
+<h2>Our approach</h2>
+<p>We built a secure federated intrusion detection system that protects model updates with homomorphic encryption (HE). We used the CKKS scheme, which lets the server combine encrypted updates without decrypting them. We evaluated the framework on the CICIoT2023 dataset and compared it with classical machine learning baselines and ensemble methods.</p>
+<h2>Results</h2>
+<p>The centralised random forest model achieved the best accuracy at 98.57%. Standard federated learning reached 79.54%. The encrypted FL with HE model reached 79.39%, which is only 0.15 percentage points below unencrypted FL.</p>
+<h2>Why it matters</h2>
+<p>The results separate two costs that are often mixed up. Encryption itself costs almost nothing in detection accuracy. The larger gap comes from moving from centralised to federated training. Homomorphic encryption is therefore a practical way to make federated intrusion detection confidential in decentralised IoT networks. Closing the gap with centralised models remains a task for future work.</p>
+</div><div class="tags paper-keywords"><span>Federated learning</span><span>Homomorphic encryption</span><span>Internet of Things</span><span>Machine learning</span></div><section class="cite prose" id="cite"><h2>Cite this paper</h2><h3>IEEE</h3><p class="ieee">Sadaf, A. Zafar and M. Luqman, &quot;SECURE FEDERATED INTRUSION DETECTION USING HOMOMORPHIC ENCRYPTION: A COMPARATIVE STUDY WITH ENSEMBLE LEARNING,&quot; <i>International Journal of Computer Networks and Communications</i>, vol. 18, no. 4, pp. 97-115, 2026, doi: 10.5121/ijcnc.2026.18406.</p><h3>BibTeX</h3><pre><code>@article{sadaf2026secure,
+  author = {{Sadaf} and Zafar, Aasim and Luqman, Mohammad},
+  title = {{SECURE FEDERATED INTRUSION DETECTION USING HOMOMORPHIC ENCRYPTION: A COMPARATIVE STUDY WITH ENSEMBLE LEARNING}},
+  journal = {International Journal of Computer Networks and Communications},
+  volume = {18},
+  number = {4},
+  year = {2026},
+  pages = {97-115},
+  publisher = {AIRCC},
+  issn = {0975-2293},
+  doi = {10.5121/ijcnc.2026.18406},
+  url = {https://doi.org/10.5121/ijcnc.2026.18406},
+  keywords = {Federated learning, Homomorphic encryption, Internet of Things, Machine learning}
+}
+</code></pre><p><a href="sadaf2026secure.bib" download>Download sadaf2026secure.bib</a></p><h3>RIS</h3><pre><code>TY  - JOUR
+AU  - Sadaf
+AU  - Zafar, Aasim
+AU  - Luqman, Mohammad
+TI  - SECURE FEDERATED INTRUSION DETECTION USING HOMOMORPHIC ENCRYPTION: A COMPARATIVE STUDY WITH ENSEMBLE LEARNING
+T2  - International Journal of Computer Networks and Communications
+PY  - 2026
+VL  - 18
+IS  - 4
+SP  - 97
+EP  - 115
+PB  - AIRCC
+SN  - 0975-2293
+DO  - 10.5121/ijcnc.2026.18406
+UR  - https://doi.org/10.5121/ijcnc.2026.18406
+KW  - Federated learning
+KW  - Homomorphic encryption
+KW  - Internet of Things
+KW  - Machine learning
+ER  - 
+</code></pre><p><a href="sadaf2026secure.ris" download>Download sadaf2026secure.ris</a> (EndNote, Zotero, Mendeley)</p></section></article></main><footer class="wrap footer"><span>© 2026 Mohammad Luqman</span><span class="social"><a href="https://www.linkedin.com/in/mohdluqman/" rel="me noopener noreferrer">LinkedIn</a><a href="https://orcid.org/0000-0002-3564-8275" rel="me noopener noreferrer">ORCID</a><a href="https://scholar.google.com/citations?user=Y4ZxxVcAAAAJ" rel="me noopener noreferrer">Scholar</a><a href="/feed.xml">RSS</a></span></footer></body></html>
