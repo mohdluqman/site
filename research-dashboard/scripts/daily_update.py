@@ -2,7 +2,7 @@
 """Daily Scopus check: refresh citation counts, rebuild the dashboard and push.
 
 Runs on your computer only (Windows Task Scheduler, see research-dashboard/README.md).
-It reads your Elsevier API key from the ELSEVIEWER_API_KEY environment variable and,
+It reads your Elsevier API key from the ELSEVIER_API_KEY environment variable and,
 if your institution needs it, a token from ELSEVIER_INSTTOKEN. Neither is ever written
 to disk, logged or committed.
 
@@ -41,7 +41,7 @@ DASH = HERE.parent
 ROOT = DASH.parent
 CONFIG = DASH / "config.json"
 DATA_FILE = import_scopus.DATA_FILE
-KEY_VAR = "ELSEVIEWER_API_KEY"
+KEY_VAR = "ELSEVIER_API_KEY"
 TOKEN_VAR = "ELSEVIER_INSTTOKEN"
 API = "https://api.elsevier.com/content/search/scopus"
 LOG = Path(os.getenv("LOCALAPPDATA", str(Path.home()))) / "research-dashboard" / "daily-update.log"

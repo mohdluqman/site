@@ -108,7 +108,7 @@ All tests must end with `OK`. Among other things they confirm that:
 - **Key:** set your Elsevier API key once as a user environment variable. It is never written to a file, logged or committed.
 
   ```powershell
-  setx ELSEVIEWER_API_KEY "<your key>"
+  setx ELSEVIER_API_KEY "<your key>"
   ```
 
   If Elsevier only accepts the key from your institution's network, also set `ELSEVIER_INSTTOKEN` the same way.
