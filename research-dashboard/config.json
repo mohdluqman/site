@@ -1,7 +1,11 @@
 {
   "data_as_of": "2026-12-07",
   "target_h_index": 10,
-  "table_targets": [6, 15],
+  "table_targets": [
+    6,
+    15
+  ],
   "openrouter_model": "openai/gpt-4.1-mini",
-  "site_url": "https://mohdluqman.com"
+  "site_url": "https://mohdluqman.com",
+  "scopus_author_id": "57210336578"
 }

@@ -101,6 +101,31 @@ All tests must end with `OK`. Among other things they confirm that:
 3. Run the importer, the build and the checks above.
 4. Regenerate the recommendations (next section). Until you do, the tab shows **Out of date**.
 
+## Daily automatic update (Scopus API)
+
+`scripts/daily_update.py` refreshes citation counts from the Scopus Search API, rebuilds `/my-research/`, runs the tests, then commits and pushes. It runs on your computer only and refuses to run on GitHub.
+
+- **Key:** set your Elsevier API key once as a user environment variable. It is never written to a file, logged or committed.
+
+  ```powershell
+  setx ELSEVIEWER_API_KEY "<your key>"
+  ```
+
+  If Elsevier only accepts the key from your institution's network, also set `ELSEVIER_INSTTOKEN` the same way.
+- **Author:** the Scopus author ID is `scopus_author_id` in `config.json`.
+- **Schedule:** Windows Task Scheduler task "Research dashboard daily Scopus update" runs it every day at 21:00 with `pythonw.exe`. A missed run starts when the PC is next on.
+- **Commits only on change.** No change in counts or papers means nothing is written. A change sets `data_as_of` to today, writes `data/scopus.json` and a dated snapshot, rebuilds and pushes only `config.json`, `data/scopus.json`, `snapshots/` and `my-research/`. Branch publishing then puts it live.
+- **Safety stops:** API errors, an empty result or fewer documents than already published stop the run with nothing written.
+- **New papers** are added to the dashboard with basic fields. Their article page in `content/papers/` still has to be written by hand.
+- **Log:** `%LOCALAPPDATA%\research-dashboard\daily-update.log`.
+esearch-dashboard\daily-update.log`.
+esearch-dashboard\daily-update.log`.
+
+```powershell
+python research-dashboard\scripts\daily_update.py --dry-run    # show what would change
+python research-dashboard\scripts\daily_update.py --no-git     # update and rebuild without committing
+```
+
 ## Refresh the recommendations
 
 Recommendations live in `research-dashboard/data/recommendations.json`. Each set records:

@@ -199,6 +199,8 @@ class CommittedFilesAreCurrent(unittest.TestCase):
 
     @unittest.skipUnless(import_scopus.DEFAULT_INPUT.exists(), "raw Scopus export not present")
     def test_public_data_matches_the_raw_export(self):
+        if "origin" in json.loads(read(build.DATA_FILE)):
+            self.skipTest("data/scopus.json was refreshed from the Scopus API, not from the CSV")
         out = Path(tempfile.mkdtemp()) / "scopus.json"
         try:
             fresh = import_scopus.run(import_scopus.DEFAULT_INPUT, data_file=out, snapshot=False)
