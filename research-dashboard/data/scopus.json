@@ -1,6 +1,6 @@
 {
   "source": "Scopus",
-  "data_as_of": "2026-12-07",
+  "data_as_of": "2026-12-10",
   "papers": [
     {
       "id": "2-s2.0-85207712187",
@@ -63,6 +63,18 @@
       "eid": "2-s2.0-105004549137"
     },
     {
+      "id": "2-s2.0-105029057299",
+      "title": "Lightweight CNN-based edge computing with hybrid chaotic encryption for secure and efficient image transmission in IoT networks",
+      "year": 2026,
+      "venue": "Discover Computing",
+      "type": "Article",
+      "open_access": "All Open Access; Gold Open Access",
+      "keywords": "Deep learning; Edge computing; Henon map; Histogram analysis; IoT; Logistic map",
+      "citations": 5,
+      "doi": "10.1007/s10791-026-09942-w",
+      "eid": "2-s2.0-105029057299"
+    },
+    {
       "id": "2-s2.0-85159125883",
       "title": "Authentication of fog-assisted IoT networks using Advanced Encryption credibility approach with modified Diffie–Hellman encryption",
       "year": 2023,
@@ -97,18 +109,6 @@
       "citations": 5,
       "doi": "10.1109/ccaa.2018.8777560",
       "eid": "2-s2.0-85070401025"
-    },
-    {
-      "id": "2-s2.0-105029057299",
-      "title": "Lightweight CNN-based edge computing with hybrid chaotic encryption for secure and efficient image transmission in IoT networks",
-      "year": 2026,
-      "venue": "Discover Computing",
-      "type": "Article",
-      "open_access": "All Open Access; Gold Open Access",
-      "keywords": "Deep learning; Edge computing; Henon map; Histogram analysis; IoT; Logistic map",
-      "citations": 4,
-      "doi": "10.1007/s10791-026-09942-w",
-      "eid": "2-s2.0-105029057299"
     },
     {
       "id": "2-s2.0-105026921779",
@@ -182,5 +182,6 @@
       "doi": "10.1109/globalaisummit62156.2024.10947908",
       "eid": "2-s2.0-105003248371"
     }
-  ]
+  ],
+  "origin": "Scopus Search API"
 }
