@@ -1,6 +1,6 @@
 {
   "source": "Scopus",
-  "data_as_of": "2026-12-10",
+  "data_as_of": "2026-12-11",
   "papers": [
     {
       "id": "2-s2.0-85207712187",
@@ -34,7 +34,7 @@
       "type": "Conference paper",
       "open_access": "",
       "keywords": "Lightweight Block Cipher; Lightweight Cryptographic Algorithms; Lightweight Hash Algorithm; Lightweight Stream Cipher; Security; Wireless Sensor Network",
-      "citations": 9,
+      "citations": 10,
       "doi": "10.23919/indiacom54597.2022.9763130",
       "eid": "2-s2.0-85130035321"
     },
@@ -118,7 +118,7 @@
       "type": "Article",
       "open_access": "All Open Access; Gold Open Access",
       "keywords": "Disease diagnosis and classification; Evolutionary network; Healthcare systems; Hybrid models; Predator–prey; Swarm-based CNN",
-      "citations": 3,
+      "citations": 4,
       "doi": "10.1007/s44196-025-01102-0",
       "eid": "2-s2.0-105026921779"
     },
